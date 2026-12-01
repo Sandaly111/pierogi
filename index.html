@@ -1,83 +1,1880 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Pierogi - Przepis i Fakty</title>
-    <style>
-        body {
-            font-family: 'Arial', sans-serif;
-            background-color: #fff8f0;
-            color: #5d3a00;
-            margin: 0;
-            padding: 0;
-        }
-        header {
-            background-color: #f2c94c;
-            padding: 20px;
-            text-align: center;
-            font-size: 2em;
-            font-weight: bold;
-            color: #4d2600;
-        }
-        main {
-            max-width: 800px;
-            margin: 20px auto;
-            padding: 0 20px;
-        }
-        h2 {
-            color: #b35400;
-        }
-        p {
-            line-height: 1.6;
-        }
-        ul {
-            list-style-type: square;
-        }
-        footer {
-            background-color: #f2c94c;
-            text-align: center;
-            padding: 10px;
-            margin-top: 40px;
-            font-size: 0.9em;
-            color: #4d2600;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pierogopedia — Wielka Interaktywna Encyklopedia Pierogów</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FCF8F2;
+      --bg-alt: #F4ECE0;
+      --surface: #FFFFFF;
+      --ink: #241712;
+      --muted: #6A554C;
+      --accent: #C83E2B;
+      --accent-dark: #9E2A1B;
+      --accent-soft: #FDEAE6;
+      --gold: #D98A1C;
+      --gold-soft: #FEF4DF;
+      --sage: #2F6F4E;
+      --sage-soft: #E5F3EC;
+      --border: #E6D7C5;
+      --shadow: 0 10px 30px rgba(36, 23, 18, 0.07);
+      --shadow-lg: 0 20px 45px rgba(36, 23, 18, 0.12);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-sm: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .serif {
+      font-family: 'Fraunces', Georgia, serif;
+      line-height: 1.2;
+    }
+
+    /* Decorative subtle dough pattern */
+    .bg-dots {
+      background-image: radial-gradient(rgba(200, 62, 43, 0.08) 1.25px, transparent 1.25px);
+      background-size: 24px 24px;
+    }
+
+    /* Sticky Top Nav */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(14px);
+      background: rgba(252, 248, 242, 0.88);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: var(--ink);
+      font-family: 'Fraunces', serif;
+      font-weight: 800;
+      font-size: 1.35rem;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--gold));
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 1.2rem;
+      box-shadow: 0 6px 14px rgba(200, 62, 43, 0.25);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 0.45rem 0.8rem;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+      background: var(--bg-alt);
+    }
+
+    .nav-cta {
+      background: var(--accent) !important;
+      color: #fff !important;
+    }
+
+    .nav-cta:hover {
+      background: var(--accent-dark) !important;
+    }
+
+    @media (max-width: 820px) {
+      .nav-links {
+        display: none;
+      }
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      padding: 4.5rem 1.5rem 3.5rem;
+      overflow: hidden;
+    }
+
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    @media (max-width: 900px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+    }
+
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 0.4rem 0.95rem;
+      border-radius: 999px;
+      margin-bottom: 1.15rem;
+      border: 1px solid rgba(200, 62, 43, 0.18);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.1rem;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+      font-style: italic;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 58ch;
+      margin-bottom: 1.75rem;
+    }
+
+    @media (max-width: 900px) {
+      .hero p {
+        margin-left: auto;
+        margin-right: auto;
+      }
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 900px) {
+      .hero-actions {
+        justify-content: center;
+      }
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 0.85rem 1.4rem;
+      border-radius: 14px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.2s ease, background 0.2s ease;
+      text-decoration: none;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 10px 22px rgba(200, 62, 43, 0.28);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1.5px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--ink);
+      background: var(--bg-alt);
+    }
+
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      margin-top: 1.25rem;
+    }
+
+    .stat-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-family: 'Fraunces', serif;
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* Sections */
+    section {
+      padding: 4rem 1.5rem;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-head {
+      max-width: 720px;
+      margin-bottom: 2.25rem;
+    }
+
+    .section-eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 0.45rem;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.85rem, 3.6vw, 2.75rem);
+      font-weight: 800;
+      margin-bottom: 0.65rem;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+
+    /* Timeline */
+    .timeline-wrapper {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .timeline-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.45rem;
+      box-shadow: var(--shadow);
+      transition: transform 0.22s ease, border-color 0.22s ease;
+      position: relative;
+    }
+
+    .timeline-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+    }
+
+    .era-badge {
+      display: inline-block;
+      background: var(--gold-soft);
+      color: #8F5606;
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+
+    .timeline-card h3 {
+      font-size: 1.18rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .timeline-card p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    /* Encyclopedia & Filters */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.75rem;
+      background: var(--surface);
+      padding: 1rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .filter-btn {
+      background: var(--bg);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 0.5rem 0.95rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .filter-btn:hover {
+      color: var(--ink);
+      border-color: var(--ink);
+    }
+
+    .filter-btn.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 220px;
+      max-width: 320px;
+      padding: 0.55rem 0.95rem;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      font-family: inherit;
+      font-size: 0.92rem;
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: #fff;
+    }
+
+    .pierogi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 1.35rem;
+    }
+
+    .pierog-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+      box-shadow: var(--shadow);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      cursor: pointer;
+    }
+
+    .pierog-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .pierog-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .pierog-emoji {
+      font-size: 2.1rem;
+      line-height: 1;
+      background: var(--bg);
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .pierog-cat {
+      font-size: 0.73rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+    }
+
+    .pierog-card h3 {
+      font-size: 1.22rem;
+      margin-top: 0.55rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .pierog-origin {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 0.55rem;
+    }
+
+    .pierog-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .pierog-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 0.85rem;
+      border-top: 1px dashed var(--border);
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .link-more {
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    /* Trivia & Records */
+    .trivia-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .trivia-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.4rem;
+      box-shadow: var(--shadow);
+    }
+
+    .trivia-num {
+      font-family: 'Fraunces', serif;
+      font-weight: 800;
+      font-size: 1.5rem;
+      color: rgba(200, 62, 43, 0.22);
+      margin-bottom: 0.25rem;
+    }
+
+    .trivia-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .trivia-card p {
+      font-size: 0.91rem;
+      color: var(--muted);
+    }
+
+    /* Interactive Lab Tabs */
+    .lab-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      box-shadow: var(--shadow-lg);
+    }
+
+    @media (max-width: 640px) {
+      .lab-box {
+        padding: 1.25rem;
+      }
+    }
+
+    .lab-tabs {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.75rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1rem;
+    }
+
+    .tab-btn {
+      padding: 0.65rem 1.15rem;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      box-shadow: 0 6px 16px rgba(200, 62, 43, 0.25);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+      animation: fadeIn 0.28s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Creator Layout */
+    .creator-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    @media (max-width: 880px) {
+      .creator-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .form-label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 0.55rem;
+    }
+
+    .choice-chip {
+      padding: 0.6rem 0.75rem;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+
+    .choice-chip.selected {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-dark);
+      font-weight: 700;
+    }
+
+    .preview-card {
+      background: linear-gradient(160deg, #FFFBF5 0%, #F7EBDA 100%);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      text-align: center;
+    }
+
+    .preview-title {
+      font-size: 1.45rem;
+      margin-top: 0.75rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .preview-badges {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin: 0.85rem 0 1.1rem;
+    }
+
+    .mini-badge {
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .recipe-note {
+      background: #fff;
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      text-align: left;
+      font-size: 0.9rem;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      margin-bottom: 1.1rem;
+    }
+
+    /* Calculator */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    @media (max-width: 820px) {
+      .calc-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .range-wrap {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+    }
+
+    .range-header {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .calc-result {
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+    }
+
+    .calc-big {
+      font-family: 'Fraunces', serif;
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.1;
+    }
+
+    .calc-list {
+      list-style: none;
+      margin-top: 1rem;
+      display: grid;
+      gap: 0.55rem;
+      font-size: 0.94rem;
+    }
+
+    .calc-list li {
+      display: flex;
+      justify-content: space-between;
+      background: #fff;
+      padding: 0.65rem 0.9rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-weight: 600;
+    }
+
+    /* Quiz */
+    .quiz-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      font-weight: 700;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .progress-bar {
+      height: 8px;
+      background: var(--bg-alt);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--gold));
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .quiz-q {
+      font-size: 1.35rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: 0.7rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .quiz-opt {
+      padding: 0.9rem 1.1rem;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      text-align: left;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .quiz-opt:hover:not(:disabled) {
+      border-color: var(--ink);
+      background: var(--bg-alt);
+    }
+
+    .quiz-opt.correct {
+      background: var(--sage-soft);
+      border-color: var(--sage);
+      color: #1B4932;
+    }
+
+    .quiz-opt.wrong {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-dark);
+    }
+
+    .quiz-feedback {
+      background: var(--bg);
+      border-left: 4px solid var(--gold);
+      padding: 1rem 1.15rem;
+      border-radius: 0 12px 12px 0;
+      margin-bottom: 1.25rem;
+      font-size: 0.93rem;
+      color: var(--ink);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 14, 10, 0.58);
+      backdrop-filter: blur(5px);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      max-width: 560px;
+      width: 100%;
+      padding: 1.85rem;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      max-height: 90vh;
+      overflow-y: auto;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1.15rem;
+      right: 1.15rem;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .modal-close:hover {
+      background: var(--bg-alt);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2.25rem 1.5rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      background: var(--bg-alt);
+    }
+  </style>
 </head>
-<body>
-    <header>
-        Smakowite Pierogi
-    </header>
-    <main>
-        <section>
-            <h2>Co to są pierogi?</h2>
-            <p>
-                Pierogi to jedno z najsłynniejszych dań kuchni polskiej. To miękkie kluski z cienkiego ciasta, 
-                nadziewane różnorodnymi farszami - od tradycyjnego mięsa, kapusty i grzybów, po słodkie owoce.
-            </p>
-        </section>
-        <section>
-            <h2>Składniki na ciasto pierogowe</h2>
-            <ul>
-                <li>2 szklanki mąki pszennej</li>
-                <li>1/2 szklanki ciepłej wody</li>
-                <li>1 jajko</li>
-                <li>szczypta soli</li>
-            </ul>
-        </section>
-        <section>
-            <h2>Jak zrobić pierogi?</h2>
-            <p>
-                1. W misce wymieszaj mąkę i sól.<br />
-                2. Dodaj jajko i powoli wlewaj wodę, ugniatając ciasto, aż będzie gładkie i elastyczne.<br />
-                3. Rozwałkuj ciasto na cienki placek i wycinaj krążki.<br />
-                4. Na każdy krążek nałóż łyżeczkę farszu i zlep dokładnie brzegi.<br />
-                5. Gotuj pierogi w osolonej wodzie przez około 3-4 minuty od momentu wypłynięcia na powierzchnię.<br />
-            </p>
-        </section>
-    </main>
-    <footer>
-        &copy; 2026 Smakowite Pierogi
-    </footer>
+<body class="bg-dots">
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-badge">🥟</span>
+        <span>Pierogopedia</span>
+      </a>
+      <div class="nav-links">
+        <a href="#historia">Historia</a>
+        <a href="#encyklopedia">Odmiany</a>
+        <a href="#ciekawostki">Ciekawostki</a>
+        <a href="#laboratorium" class="nav-cta">Kreator &amp; Quiz</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="pill-tag">✨ Wydanie Kolekcjonerskie • 16 odmian, historia, rekordy i gry</div>
+        <h1>Cała prawda o <span>pierogach</span> — od starożytnych Chin po kosmos</h1>
+        <p>
+          Poznaj fascynującą drogę ciasta z farszem przez wieki i kontynenty. Przeglądaj polskie klasyki,
+          regionalne skarby i światowych kuzynów, odkryj kulinarne ciekawostki, skomponuj własnego pieroga
+          i sprawdź swoją wiedzę w quizie.
+        </p>
+        <div class="hero-actions">
+          <a href="#encyklopedia" class="btn btn-primary">🥟 Przeglądaj odmiany</a>
+          <a href="#laboratorium" class="btn btn-secondary">🧪 Uruchom Kreator i Quiz</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;">
+          <div>
+            <div style="font-size:0.78rem;font-weight:800;color:var(--accent);text-transform:uppercase;letter-spacing:0.06em;">Ciekawostka dnia</div>
+            <h2 id="heroFactTitle" style="font-size:1.25rem;margin-top:0.2rem;">Dlaczego pierogi wypływają?</h2>
+          </div>
+          <button id="nextHeroFact" class="btn btn-secondary" style="padding:0.45rem 0.75rem;font-size:0.82rem;" title="Następna ciekawostka">↻ Losuj</button>
+        </div>
+        <p id="heroFactText" style="margin-top:0.7rem;color:var(--muted);font-size:0.94rem;">
+          Podczas gotowania woda wnika w ciasto i zamienia się w parę wodną, a tłuszcz i powietrze wewnątrz farszu rozszerzają się. Maleje gęstość całego pieroga — i wypływa on na powierzchnię, dając znać, że jest gotowy!
+        </p>
+        <div class="hero-stats">
+          <div class="stat-box">
+            <div class="stat-num">16</div>
+            <div class="stat-label">opisanych odmian</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">12</div>
+            <div class="stat-label">rekordów i faktów</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">3</div>
+            <div class="stat-label">narzędzia interaktywne</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">∞</div>
+            <div class="stat-label">kombinacji farszów</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- History Timeline -->
+  <section id="historia">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-eyebrow">Podróż w czasie</div>
+        <h2>Jak pierogi podbiły świat i polskie stoły</h2>
+        <p>Nadziewane ciasto to jeden z najbardziej uniwersalnych wynalazków ludzkości — niemal każda kultura stworzyła jego własną wersję.</p>
+      </div>
+
+      <div class="timeline-wrapper">
+        <article class="timeline-card">
+          <span class="era-badge">Ok. II w. n.e. • Chiny</span>
+          <h3>Lekarstwo na odmrożenia uszu</h3>
+          <p>Według tradycji chiński lekarz Zhang Zhongjing stworzył pierożki przypominające kształtem ludzkie ucho (<em>jiaozi</em>), nadziewane baraniną, czarnym pieprzem i rozgrzewającymi ziołami, aby ratować mieszkańców przed zimowymi odmrożeniami.</p>
+        </article>
+
+        <article class="timeline-card">
+          <span class="era-badge">XIII w. • Polska / Ruś</span>
+          <h3>Legenda o św. Jacku Odrowążu</h3>
+          <p>Polska legenda przypisuje spopularyzowanie pierogów św. Jackowi, który miał przynieść je z Rusi po klęsce głodu, ratując mieszkańców okolic Kościelca przed niedostatkiem.</p>
+        </article>
+
+        <article class="timeline-card">
+          <span class="era-badge">1682 r. • Dawna Rzeczpospolita</span>
+          <h3>Pierwszy polski drukowany przepis</h3>
+          <p>Stanisław Czerniecki w „Compendium ferculorum, albo Zebraniu potraw” opisał receptury na pierogi — w tamtych czasach często podawane na bogato, z mięsem, przyprawami korzennymi i słodko-wytrawnymi dodatkami.</p>
+        </article>
+
+        <article class="timeline-card">
+          <span class="era-badge">Współczesność • Od domów po ISS</span>
+          <h3>Od Wigilii po Międzynarodową Stację Kosmiczną</h3>
+          <p>Dziś pierogi są symbolem polskiej gościnności i świątecznych tradycji, a w XXI wieku liofilizowane polskie pierogi trafiały nawet w menu astronautów na orbicie.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Encyclopedia -->
+  <section id="encyklopedia" style="background: var(--bg-alt);">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-eyebrow">Encyklopedia Smaków</div>
+        <h2>16 najsłynniejszych pierogów i ich kuzynów</h2>
+        <p>Filtruj według kategorii lub wpisz składnik (np. <em>kapusta, ser, mięso, jagody, sos sojowy</em>). Kliknij dowolną kartę, aby zobaczyć dodatki i ciekawostkę.</p>
+      </div>
+
+      <div class="controls-bar">
+        <div class="filter-pills" id="categoryFilters">
+          <button class="filter-btn active" data-cat="all">Wszystkie (16)</button>
+          <button class="filter-btn" data-cat="klasyki">Polskie Klasyki</button>
+          <button class="filter-btn" data-cat="regionalne">Regionalne Skarby</button>
+          <button class="filter-btn" data-cat="swiat">Kuzyni ze Świata</button>
+          <button class="filter-btn" data-cat="slodkie">Na Słodko</button>
+        </div>
+        <input type="search" id="searchInput" class="search-input" placeholder="Szukaj farszu lub nazwy..." aria-label="Szukaj pierogów" />
+      </div>
+
+      <div class="pierogi-grid" id="pierogiGrid"></div>
+    </div>
+  </section>
+
+  <!-- Trivia & Records -->
+  <section id="ciekawostki">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-eyebrow">Rekordy i Fakty</div>
+        <h2>12 najbardziej zaskakujących ciekawostek</h2>
+        <p>Fakty językowe, fizyczne i rekordy świata, które warto wyciągnąć podczas rozmowy przy stole.</p>
+      </div>
+
+      <div class="trivia-grid" id="triviaGrid"></div>
+    </div>
+  </section>
+
+  <!-- Interactive Lab -->
+  <section id="laboratorium" style="background: var(--bg-alt);">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-eyebrow">Strefa Interaktywna</div>
+        <h2>Kreator Pieroga, Kalkulator Uczty i Quiz</h2>
+        <p>Przełączaj zakładki, aby skomponować autorski pieróg, obliczyć zapasy na imprezę lub zmierzyć się z testem wiedzy.</p>
+      </div>
+
+      <div class="lab-box">
+        <div class="lab-tabs" role="tablist">
+          <button class="tab-btn active" data-tab="creator" role="tab">🎨 Kreator Własnego Pieroga</button>
+          <button class="tab-btn" data-tab="calculator" role="tab">🧮 Kalkulator Uczty</button>
+          <button class="tab-btn" data-tab="quiz" role="tab">🏆 Quiz Wiedzy</button>
+        </div>
+
+        <!-- Tab 1: Creator -->
+        <div class="tab-panel active" id="tab-creator">
+          <div class="creator-grid">
+            <div>
+              <div class="form-group">
+                <label class="form-label">1. Wybierz rodzaj ciasta</label>
+                <div class="choice-grid" id="doughChoices"></div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">2. Wybierz główny farsz</label>
+                <div class="choice-grid" id="fillingChoices"></div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">3. Dobierz okrasę lub sos</label>
+                <div class="choice-grid" id="toppingChoices"></div>
+              </div>
+              <button type="button" class="btn btn-secondary" id="randomCreatorBtn">🎲 Wylosuj szaloną kombinację</button>
+            </div>
+
+            <div class="preview-card">
+              <svg id="pierogSvg" width="170" height="110" viewBox="0 0 170 110" aria-label="Podgląd pieroga">
+                <ellipse cx="85" cy="92" rx="64" ry="11" fill="rgba(36,23,18,0.12)" />
+                <path id="svgDoughBody" d="M22 76 C22 34, 52 18, 85 18 C118 18, 148 34, 148 76 C148 87, 22 87, 22 76 Z" fill="#F5DFB5" stroke="#C79E63" stroke-width="2.5" />
+                <path id="svgCrimping" d="M26 74 Q35 67 44 74 T62 74 T80 74 T98 74 T116 74 T134 74 T144 74" fill="none" stroke="#B88B4A" stroke-width="3" stroke-linecap="round" />
+                <circle cx="64" cy="52" r="4" fill="#9E2A1B" opacity="0.55" />
+                <circle cx="96" cy="48" r="3.5" fill="#2F6F4E" opacity="0.55" />
+              </svg>
+              <h3 class="preview-title" id="creatorTitle">Klasyczny Pieróg</h3>
+              <div class="preview-badges">
+                <span class="mini-badge" id="creatorKcal">~210 kcal / szt.</span>
+                <span class="mini-badge" id="creatorMethod">Gotowane</span>
+              </div>
+              <div class="recipe-note" id="creatorNote"></div>
+              <button type="button" class="btn btn-primary" id="copyRecipeBtn" style="width:100%;">📋 Skopiuj przepis swojego pieroga</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Calculator -->
+        <div class="tab-panel" id="tab-calculator">
+          <div class="calc-grid">
+            <div>
+              <div class="range-wrap">
+                <div class="range-header">
+                  <span>Liczba gości</span>
+                  <span id="guestsVal">6 osób</span>
+                </div>
+                <input type="range" id="guestsRange" min="1" max="30" value="6" />
+              </div>
+
+              <div class="range-wrap">
+                <div class="range-header">
+                  <span>Apetyt biesiadników</span>
+                  <span id="appetiteVal">Solidny (8 szt. / os.)</span>
+                </div>
+                <input type="range" id="appetiteRange" min="1" max="3" step="1" value="2" />
+              </div>
+
+              <div class="range-wrap">
+                <div class="range-header">
+                  <span>Liczba różnych farszów</span>
+                  <span id="varietiesVal">3 rodzaje</span>
+                </div>
+                <input type="range" id="varietiesRange" min="1" max="6" value="3" />
+              </div>
+            </div>
+
+            <div class="calc-result">
+              <div style="font-size:0.82rem;font-weight:800;color:var(--muted);text-transform:uppercase;">Łącznie ulep lub zamów</div>
+              <div class="calc-big" id="totalPierogiOut">48 sztuk</div>
+              <p style="color:var(--muted);font-size:0.9rem;margin-top:0.35rem;" id="calcSubtitle">Z zapasem bezpieczeństwa na dokładkę (+15%)</p>
+              <ul class="calc-list">
+                <li><span>Z zapasem na dokładkę:</span><span id="withBufferOut">56 sztuk</span></li>
+                <li><span>Szacowana mąka na ciasto:</span><span id="flourOut">~960 g</span></li>
+                <li><span>Szacowany czas lepienia (ręcznie):</span><span id="timeOut">~1 godz. 20 min</span></li>
+                <li><span>Na jeden rodzaj farszu:</span><span id="perVarietyOut">~19 sztuk</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Quiz -->
+        <div class="tab-panel" id="tab-quiz">
+          <div id="quizActiveView">
+            <div class="quiz-meta">
+              <span id="quizCounter">Pytanie 1 z 8</span>
+              <span id="quizScoreLive">Punkty: 0</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" id="quizProgress"></div>
+            </div>
+            <h3 class="quiz-q" id="quizQuestion"></h3>
+            <div class="quiz-options" id="quizOptions"></div>
+            <div class="quiz-feedback" id="quizFeedback" style="display:none;"></div>
+            <button type="button" class="btn btn-primary" id="nextQuizBtn" style="display:none;">Następne pytanie →</button>
+          </div>
+          <div id="quizSummaryView" style="display:none;text-align:center;padding:1rem 0;">
+            <div style="font-size:2.5rem;margin-bottom:0.5rem;">🏅</div>
+            <h3 id="quizRankTitle" style="font-size:1.65rem;margin-bottom:0.5rem;"></h3>
+            <p id="quizSummaryText" style="color:var(--muted);max-width:48ch;margin:0 auto 1.35rem;"></p>
+            <button type="button" class="btn btn-primary" id="restartQuizBtn">↻ Zagraj ponownie</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Detail Modal -->
+  <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button class="modal-close" id="closeModalBtn" aria-label="Zamknij okno">✕</button>
+      <div id="modalCategory" class="pierog-cat" style="display:inline-block;margin-bottom:0.6rem;"></div>
+      <div style="display:flex;align-items:center;gap:0.85rem;margin-bottom:0.75rem;">
+        <span id="modalEmoji" style="font-size:2.4rem;"></span>
+        <div>
+          <h3 id="modalTitle" style="font-size:1.55rem;"></h3>
+          <div id="modalOrigin" style="color:var(--muted);font-size:0.9rem;font-weight:600;"></div>
+        </div>
+      </div>
+      <p id="modalDesc" style="color:var(--muted);margin-bottom:1.1rem;"></p>
+      <div style="background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-md);padding:1rem;margin-bottom:1rem;">
+        <div style="font-weight:800;font-size:0.85rem;margin-bottom:0.35rem;">🍽️ Tradycyjne podanie i dodatki</div>
+        <div id="modalServing" style="font-size:0.92rem;"></div>
+      </div>
+      <div style="background:var(--gold-soft);border:1px solid rgba(217,138,28,0.3);border-radius:var(--radius-md);padding:1rem;">
+        <div style="font-weight:800;font-size:0.85rem;color:#8F5606;margin-bottom:0.35rem;">💡 Ciekawostka o tej odmianie</div>
+        <div id="modalFunFact" style="font-size:0.92rem;color:#4B2E05;"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <strong>Pierogopedia</strong> — interaktywna encyklopedia dla miłośników lepienia, gotowania i jedzenia pierogów. Smacznego! 🥟
+    </div>
+  </footer>
+
+  <script>
+    // Data: Hero facts
+    const heroFacts = [
+      {
+        title: "Dlaczego pierogi wypływają?",
+        text: "Podczas gotowania woda wnika w ciasto i zamienia się w parę wodną, a tłuszcz i powietrze wewnątrz farszu rozszerzają się. Maleje gęstość całego pieroga — i wypływa on na powierzchnię, dając znać, że jest gotowy!"
+      },
+      {
+        title: "Skąd nazwa «pierogi ruskie»?",
+        text: "Nazwa pochodzi od historycznej Rusi Czerwonej (dzisiejsze pogranicze polsko-ukraińskie), a nie od współczesnej Rosji. Po II wojnie światowej przepis spopularyzowali przesiedleńcy z Kresów Wschodnich."
+      },
+      {
+        title: "Falbanka to nie tylko ozdoba",
+        text: "Zlepianie brzegów w charakterystyczną falbankę lub dociskanie widelcem tworzy szczelny szew, dzięki któremu farsz nie wycieka do wrzątku, a ciasto na brzegu nie jest zbyt grube i gumowate."
+      },
+      {
+        title: "Największy pomnik pieroga",
+        text: "W miasteczku Glendon w kanadyjskiej prowincji Alberta stoi gigantyczny, ponad 8-metrowy pomnik pieroga ważący około 2,7 tony, wzniesiony na cześć ukraińskich imigrantów."
+      }
+    ];
+
+    // Data: 16 varieties
+    const pierogiData = [
+      {
+        id: "ruskie",
+        name: "Pierogi ruskie",
+        emoji: "🧀",
+        cat: "klasyki",
+        catLabel: "Polski Klasyk",
+        origin: "Ruś Czerwona / cała Polska",
+        kcal: "215 kcal",
+        short: "Kremowy twaróg, ugotowane ziemniaki, podsmażona cebulka i sporo świeżo mielonego pieprzu.",
+        serving: "Z chrupiącą skwarką z wędzonego boczku, smażoną cebulką lub gęstą śmietaną.",
+        funFact: "W wielu domach proporcje twarogu do ziemniaków to pilnie strzeżony sekret rodzinny — im więcej białego sera i pieprzu, tym wyrazistszy charakter."
+      },
+      {
+        id: "kapusta-grzyby",
+        name: "Z kapustą i grzybami",
+        emoji: "🍄",
+        cat: "klasyki",
+        catLabel: "Polski Klasyk",
+        origin: "Polska tradycja wigilijna",
+        kcal: "195 kcal",
+        short: "Kwaśna kapusta kiszona duszona z aromatycznymi suszonymi grzybami leśnymi (najlepiej borowikami).",
+        serving: "Świeżo ugotowane z masełkiem lub lekko podsmażone na maśle klarowanym.",
+        funFact: "Suszone grzyby należy najpierw namoczyć, a wywar po nich dodać do duszenia kapusty — to on nadaje farszowi głębokiego, leśnego aromatu."
+      },
+      {
+        id: "miesne",
+        name: "Pierogi z mięsem",
+        emoji: "🥩",
+        cat: "klasyki",
+        catLabel: "Polski Klasyk",
+        origin: "Polska (często z rosołu)",
+        kcal: "240 kcal",
+        short: "Soczysty farsz z mięsa wieprzowego, wołowego lub drobiowego z cebulą i przyprawami.",
+        serving: "Z okrasą ze skwarek, cebulką lub podawane w klarownym barszczu czerwonym i rosole.",
+        funFact: "Wykorzystanie mięsa pozostałego po ugotowaniu rosołu to klasyczna sztuka zero-waste w dawnej kuchni polskiej."
+      },
+      {
+        id: "z-kasza-gryczana",
+        name: "Z kaszą gryczaną i białym serem",
+        emoji: "🌾",
+        cat: "regionalne",
+        catLabel: "Skarb Regionalny",
+        origin: "Podlasie i Lubelszczyzna",
+        kcal: "225 kcal",
+        short: "Syte połączenie prażonej kaszy gryczanej, twarogu i mięty lub cebulki.",
+        serving: "Polane stopionym masłem albo z kleksem kwaśnej śmietany.",
+        funFact: "Dodatek świeżej lub suszonej mięty do kaszy gryczanej i twarogu to tradycyjny akcent wschodnich regionów Polski, który odświeża bogaty farsz."
+      },
+      {
+        id: "prazuchy-kujawskie",
+        name: "Kujawskie z kaszą jaglaną",
+        emoji: "🟡",
+        cat: "regionalne",
+        catLabel: "Skarb Regionalny",
+        origin: "Kujawy",
+        kcal: "210 kcal",
+        short: "Delikatna, lekko słodkawa kasza jaglana połączona z twarogiem lub podsmażoną cebulką.",
+        serving: "Z masełkiem i szczyptą soli lub z sosem grzybowym.",
+        funFact: "Kasza jaglana przed ugotowaniem wymaga dokładnego przepłukania (a czasem sparzenia), aby pozbyć się naturalnej goryczki."
+      },
+      {
+        id: "z-soczewica",
+        name: "Z zieloną lub czerwoną soczewicą",
+        emoji: "🫘",
+        cat: "regionalne",
+        catLabel: "Skarb Regionalny",
+        origin: "Kresy / współczesna kuchnia roślinna",
+        kcal: "205 kcal",
+        short: "Aksamitny farsz z soczewicy, czosnku, majeranku i podsmażonej cebuli.",
+        serving: "Z prażonym słonecznikiem, cebulką lub jogurtowo-ziołowym sosem.",
+        funFact: "Soczewica świetnie imituje mięsną strukturę farszu, dostarczając przy tym dużo białka roślinnego i błonnika."
+      },
+      {
+        id: "z-bryndza",
+        name: "Z bryndzą i wędzonką",
+        emoji: "🏔️",
+        cat: "regionalne",
+        catLabel: "Skarb Regionalny",
+        origin: "Podhale",
+        kcal: "255 kcal",
+        short: "Wyrazista, słona owcza bryndza z nutą wędzonego boczku lub oscypka.",
+        serving: "Ze szczypiorkiem i odrobiną masła.",
+        funFact: "Prawdziwa bryndza podhalańska ma chronione oznaczenie geograficzne i powstaje z mleka owczego."
+      },
+      {
+        id: "gyoza",
+        name: "Gyoza (Japonia)",
+        emoji: "🥟",
+        cat: "swiat",
+        catLabel: "Kuzyn ze Świata",
+        origin: "Japonia (wywodzi się z chińskich jiaozi)",
+        kcal: "145 kcal",
+        short: "Cienkie ciasto z farszem wieprzowym, kapustą pekińską, czosnkiem, imbirem i sezamem.",
+        serving: "Z sosem z sosu sojowego, octu ryżowego i odrobiny oleju chili.",
+        funFact: "Technika smażenia-parowania (<em>yaki-gyoza</em>) sprawia, że spód jest chrupiący jak chips, a góra miękka i soczysta."
+      },
+      {
+        id: "pielmieni",
+        name: "Pielmieni",
+        emoji: "❄️",
+        cat: "swiat",
+        catLabel: "Kuzyn ze Świata",
+        origin: "Syberia / Ural",
+        kcal: "180 kcal",
+        short: "Drobne pierożki z cieniutkiego ciasta (często z dodatkiem jajka) i mieszanego mięsa z cebulą.",
+        serving: "Z masłem, śmietaną, musztardą, chrzanem lub octem.",
+        funFact: "Słowo „pielmieni” wywodzi się z języków ugrofińskich (<em>pelń</em> – ucho, <em>ńań</em> – chleb) — dosłownie „chlebowe uszy”."
+      },
+      {
+        id: "manti",
+        name: "Mantı",
+        emoji: "🇹🇷",
+        cat: "swiat",
+        catLabel: "Kuzyn ze Świata",
+        origin: "Turcja i Azja Środkowa",
+        kcal: "170 kcal",
+        short: "Malutkie pierożki (w tradycyjnej wersji na jednym łyżeczce ma ich zmieścić się kilkanaście!) z jagnięciną lub wołowiną.",
+        serving: "Z gęstym jogurtem czosnkowym, roztopionym masłem z sumakiem i miętą.",
+        funFact: "W tureckiej tradycji im mniejsze mantı ulepi gospodyni, tym większe uznanie zdobywa za cierpliwość i zręczność."
+      },
+      {
+        id: "momo",
+        name: "Momo",
+        emoji: "🏔️",
+        cat: "swiat",
+        catLabel: "Kuzyn ze Świata",
+        origin: "Nepal i Tybet",
+        kcal: "165 kcal",
+        short: "Sakiewki gotowane na parze z farszem z mięsa (np. jaka lub kurczaka) albo warzyw z kolendrą i kuminem.",
+        serving: "Z pikantnym sosem pomidorowo-sezamowym (<em>achar</em>).",
+        funFact: "Momo to jeden z najpopularniejszych ulicznych przysmaków w Himalajach — serwowane o każdej porze dnia."
+      },
+      {
+        id: "empanadas",
+        name: "Empanadas",
+        emoji: "🥧",
+        cat: "swiat",
+        catLabel: "Kuzyn ze Świata",
+        origin: "Hiszpania i Ameryka Łacińska",
+        kcal: "260 kcal",
+        short: "Większe pierogi pieczone lub smażone na głęboko z wołowiną, oliwkami, jajkiem, kurczakiem lub serem.",
+        serving: "Z sosem chimichurri lub ostrą salsą.",
+        funFact: "Każdy region Argentyny czy Chile ma własny wzór zawijania brzegu (<em>repulgue</em>), po którym od razu widać rodzaj farszu."
+      },
+      {
+        id: "z-jagodami",
+        name: "Z jagodami",
+        emoji: "🫐",
+        cat: "slodkie",
+        catLabel: "Na Słodko",
+        origin: "Polska kuchnia letnia",
+        kcal: "205 kcal",
+        short: "Leśne jagody z odrobiną cukru, skrobi lub bułki tartej, która wiąże sok podczas gotowania.",
+        serving: "Z gęstą słodką lub kwaśną śmietaną oraz cukrem.",
+        funFact: "Szczypta skrobi ziemniaczanej lub bułki tartej w środku zapobiega pękaniu ciasta pod naporem gorącego soku jagodowego."
+      },
+      {
+        id: "z-truskawkami",
+        name: "Z truskawkami",
+        emoji: "🍓",
+        cat: "slodkie",
+        catLabel: "Na Słodko",
+        origin: "Polska kuchnia letnia",
+        kcal: "210 kcal",
+        short: "Słodkie truskawki (w całości lub pokrojone) z odrobiną cukru i wanilii.",
+        serving: "Ze śmietaną, jogurtem naturalnym lub listkami świeżej mięty.",
+        funFact: "Jeśli truskawki są bardzo soczyste, warto odsączyć je na sicie lub oprószyć odrobiną mąki ziemniaczanej przed zamknięciem ciasta."
+      },
+      {
+        id: "z-jablkami-cynamonem",
+        name: "Z jabłkami i cynamonem",
+        emoji: "🍏",
+        cat: "slodkie",
+        catLabel: "Na Słodko",
+        origin: "Polska kuchnia jesienna",
+        kcal: "215 kcal",
+        short: "Lekko kwaskowate jabłka (np. szara reneta) podduszone z cynamonem i odrobiną masła.",
+        serving: "Ze śmietaną, prażonymi orzechami lub sosem waniliowym.",
+        funFact: "Szara reneta świetnie trzyma formę i daje przyjemny kontrast słodyczy ciasta i śmietany."
+      },
+      {
+        id: "z-twarogiem-na-slodko",
+        name: "Z twarogiem na słodko",
+        emoji: "🍯",
+        cat: "slodkie",
+        catLabel: "Na Słodko",
+        origin: "Polska kuchnia domowa",
+        kcal: "220 kcal",
+        short: "Twaróg utarty z żółtkiem, cukrem waniliowym, skórką cytrynową lub rodzynkami.",
+        serving: "Z roztopionym masłem, śmietaną lub musem owocowym.",
+        funFact: "To łagodny klasyk dla dzieci i dorosłych — delikatny w smaku i bardzo szybki w przygotowaniu."
+      }
+    ];
+
+    // Data: 12 trivia facts
+    const triviaData = [
+      { title: "Dlaczego ciasto na pierogi jest elastyczne?", text: "Kluczem jest ciepła woda (często przegotowana i lekko ostudzona) oraz odrobina oleju lub masła. Ciepło pomaga glutenowi utworzyć sprężystą sieć, dzięki czemu ciasto nie rwie się przy wałkowaniu." },
+      { title: "Odpoczynek ciasta to podstawa", text: "Po wyrobieniu ciasto powinno odpocząć pod przykryciem przez 20–30 minut. Gluten się wtedy rozluźnia, a wałkowanie staje się o wiele łatwiejsze." },
+      { title: "Jak nie dopuścić do sklejenia po ugotowaniu?", text: "Wyjmuj pierogi łyżką cedzakową na talerz i od razu lekko przesmaruj masłem lub olejem — albo przełóż do miski z odrobiną tłuszczu i delikatnie potrząśnij." },
+      { title: "Mrożenie na tacy, nie w kupie", text: "Surowe pierogi najlepiej mrozić najpierw rozłożone osobno na oprószonej mąką tacy lub desce, a dopiero po zamrożeniu przesypać do woreczka — nie zlepią się w jedną bryłę." },
+      { title: "Wigilijny pieróg z niespodzianką", text: "W dawnych tradycjach w niektórych domach w potrawach wigilijnych chowano symboliczne niespodzianki (np. groszek czy orzech) wróżące pomyślność lub szczęście w nadchodzącym roku." },
+      { title: "Pierogi w języku polskim mają też inne znaczenia", text: "Dawniej słowo „pieróg” bywało używane szerzej na określenie wypieków i potraw z ciasta, a w mowie potocznej powiedzenie „nie wyrobić na pierogi” oznacza brak czasu lub sił na coś." },
+      { title: "Włoskie kuzynostwo: ravioli i tortellini", text: "Włoskie tortellini kształtem przypominają zawinięte pierożki, a według legendy ich kształt miał inspirować pępek Wenus lub Jowisza." },
+      { title: "Gruzińskie chinkali z rosołem w środku", text: "Chinkali mają gruby „węzełek” na górze (którego zwykle się nie je) i kryją w środku gorący bulion — je się je rękami, najpierw upijając wywar." },
+      { title: "Koreanskie mandu i chińskie baozi", text: "W Azji Wschodniej granica między pierogiem a bułeczką na parze bywa płynna: cienkie mandu i jiaozi to klasyczne pierogi, a puszyste baozi to drożdżowe bułeczki z farszem." },
+      { title: "Sól do wody — z umiarem", text: "Wodę na pierogi warto posolić i dodać odrobinę oleju, ale nie wrzucać ich na gwałtowny, bulgoczący wir, który mógłby rozerwać delikatne brzegi." },
+      { title: "Cebula smażona powoli to złoto", text: "Smażenie cebuli na małym lub średnim ogniu zamiast na wielkim wydobywa naturalną słodycz i głęboki aromat, bez przypalania na gorzko." },
+      { title: "Rekordowe lepienie na czas", text: "W konkursach szybkości lepienia pierogów wprawni mistrzowie potrafią ulepić kilkadziesiąt sztuk w zaledwie kilka minut, zachowując szczelny szew." }
+    ];
+
+    // Render Hero Fact
+    let factIdx = 0;
+    const heroFactTitle = document.getElementById("heroFactTitle");
+    const heroFactText = document.getElementById("heroFactText");
+    document.getElementById("nextHeroFact").addEventListener("click", () => {
+      factIdx = (factIdx + 1) % heroFacts.length;
+      heroFactTitle.textContent = heroFacts[factIdx].title;
+      heroFactText.textContent = heroFacts[factIdx].text;
+    });
+
+    // Render Encyclopedia
+    const pierogiGrid = document.getElementById("pierogiGrid");
+    const filterBtns = document.querySelectorAll(".filter-btn");
+    const searchInput = document.getElementById("searchInput");
+    let activeCategory = "all";
+
+    function renderPierogi() {
+      const q = searchInput.value.trim().toLowerCase();
+      const filtered = pierogiData.filter(item => {
+        const catOk = activeCategory === "all" || item.cat === activeCategory;
+        const textOk = !q ||
+          item.name.toLowerCase().includes(q) ||
+          item.short.toLowerCase().includes(q) ||
+          item.origin.toLowerCase().includes(q) ||
+          item.serving.toLowerCase().includes(q);
+        return catOk && textOk;
+      });
+
+      if (!filtered.length) {
+        pierogiGrid.innerHTML = `<div style="grid-column:1/-1;background:#fff;padding:2rem;border-radius:16px;border:1px solid var(--border);text-align:center;color:var(--muted);">Nie znaleziono pierogów pasujących do filtra „${searchInput.value}”. Spróbuj innego słowa!</div>`;
+        return;
+      }
+
+      pierogiGrid.innerHTML = filtered.map(p => `
+        <article class="pierog-card" data-id="${p.id}">
+          <div>
+            <div class="pierog-top">
+              <div class="pierog-emoji">${p.emoji}</div>
+              <span class="pierog-cat">${p.catLabel}</span>
+            </div>
+            <h3>${p.name}</h3>
+            <div class="pierog-origin">📍 ${p.origin}</div>
+            <p class="pierog-desc">${p.short}</p>
+          </div>
+          <div class="pierog-meta">
+            <span>🔥 ${p.kcal}</span>
+            <span class="link-more">Szczegóły →</span>
+          </div>
+        </article>
+      `).join("");
+
+      document.querySelectorAll(".pierog-card").forEach(card => {
+        card.addEventListener("click", () => openModal(card.dataset.id));
+      });
+    }
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCategory = btn.dataset.cat;
+        renderPierogi();
+      });
+    });
+
+    searchInput.addEventListener("input", renderPierogi);
+    renderPierogi();
+
+    // Modal logic
+    const modal = document.getElementById("detailModal");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+
+    function openModal(id) {
+      const item = pierogiData.find(p => p.id === id);
+      if (!item) return;
+      document.getElementById("modalCategory").textContent = item.catLabel;
+      document.getElementById("modalEmoji").textContent = item.emoji;
+      document.getElementById("modalTitle").textContent = item.name;
+      document.getElementById("modalOrigin").textContent = `Pochodzenie: ${item.origin} • Ok. ${item.kcal} / porcja`;
+      document.getElementById("modalDesc").textContent = item.short;
+      document.getElementById("modalServing").textContent = item.serving;
+      document.getElementById("modalFunFact").textContent = item.funFact;
+      modal.classList.add("open");
+    }
+
+    closeModalBtn.addEventListener("click", () => modal.classList.remove("open"));
+    modal.addEventListener("click", e => {
+      if (e.target === modal) modal.classList.remove("open");
+    });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") modal.classList.remove("open");
+    });
+
+    // Render Trivia
+    const triviaGrid = document.getElementById("triviaGrid");
+    triviaGrid.innerHTML = triviaData.map((t, idx) => `
+      <article class="trivia-card">
+        <div class="trivia-num">#${String(idx + 1).padStart(2, "0")}</div>
+        <h3>${t.title}</h3>
+        <p>${t.text}</p>
+      </article>
+    `).join("");
+
+    // Tabs logic
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const tabPanels = document.querySelectorAll(".tab-panel");
+    tabBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        tabBtns.forEach(b => b.classList.remove("active"));
+        tabPanels.forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    // Creator logic
+    const doughs = [
+      { id: "klasyczne", label: "Klasyczne pszenne", color: "#F5DFB5", stroke: "#C79E63", kcal: 85, method: "Gotowane" },
+      { id: "szpinakowe", label: "Zielone szpinakowe", color: "#A9D18E", stroke: "#4E7A38", kcal: 90, method: "Gotowane" },
+      { id: "buraczane", label: "Różowe buraczane", color: "#E8A5B8", stroke: "#9C3B5B", kcal: 92, method: "Gotowane" },
+      { id: "chrupkie", label: "Złociste na patelni", color: "#E6B85C", stroke: "#9C6414", kcal: 115, method: "Smażone / Parowane" }
+    ];
+
+    const fillings = [
+      { id: "ruski", label: "Twaróg, ziemniak i mięta", kcal: 95, note: "Kremowy farsz z nutą świeżej mięty i pieprzu — klasyk z twistem." },
+      { id: "kurki", label: "Kurki z cebulką", kcal: 105, note: "Aromatyczne leśne kurki duszone na maśle z cebulą i natką pietruszki." },
+      { id: "szarpana", label: "Szarpana wieprzowina BBQ", kcal: 130, note: "Soczyste mięso z wędzonym aromatem i odrobiną słodko-pikantnego sosu." },
+      { id: "gruszka-ser", label: "Gruszka i ser pleśniowy", kcal: 120, note: "Wyrazisty kontrast słodkiej gruszki, sera i prażonych orzechów włoskich." },
+      { id: "wisnie-mak", label: "Wiśnie z makiem", kcal: 110, note: "Słodko-kwaśna kompozycja wiśni i mielonego maku na deser lub obiad." }
+    ];
+
+    const toppings = [
+      { id: "maslo-szczypiorek", label: "Masło i szczypiorek", kcal: 45, tip: "Najlepiej smakuje tuż po wyjęciu z wrzątku, gdy masło lekko się pieni." },
+      { id: "skwarki", label: "Chrupiące skwarki", kcal: 80, tip: "Dodają wyrazistej tekstury i wędzonego aromatu." },
+      { id: "jogurt-czosnek", label: "Sos jogurtowo-czosnkowy", kcal: 35, tip: "Świetnie przełamuje bogatsze farsze i podawane na ciepło lub chłodno pierogi." },
+      { id: "kruszonka-cukier", label: "Słodka bułka i cynamon", kcal: 65, tip: "Idealne wykończenie dla wersji owocowych i deserowych." }
+    ];
+
+    let selectedDough = doughs[0];
+    let selectedFilling = fillings[0];
+    let selectedTopping = toppings[0];
+
+    function renderCreatorChoices() {
+      const doughEl = document.getElementById("doughChoices");
+      const fillEl = document.getElementById("fillingChoices");
+      const topEl = document.getElementById("toppingChoices");
+
+      doughEl.innerHTML = doughs.map(d => `
+        <button type="button" class="choice-chip ${d.id === selectedDough.id ? "selected" : ""}" data-id="${d.id}">${d.label}</button>
+      `).join("");
+
+      fillEl.innerHTML = fillings.map(f => `
+        <button type="button" class="choice-chip ${f.id === selectedFilling.id ? "selected" : ""}" data-id="${f.id}">${f.label}</button>
+      `).join("");
+
+      topEl.innerHTML = toppings.map(t => `
+        <button type="button" class="choice-chip ${t.id === selectedTopping.id ? "selected" : ""}" data-id="${t.id}">${t.label}</button>
+      `).join("");
+
+      doughEl.querySelectorAll(".choice-chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          selectedDough = doughs.find(x => x.id === btn.dataset.id);
+          updateCreatorPreview();
+        });
+      });
+
+      fillEl.querySelectorAll(".choice-chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          selectedFilling = fillings.find(x => x.id === btn.dataset.id);
+          updateCreatorPreview();
+        });
+      });
+
+      topEl.querySelectorAll(".choice-chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          selectedTopping = toppings.find(x => x.id === btn.dataset.id);
+          updateCreatorPreview();
+        });
+      });
+    }
+
+    function updateCreatorPreview() {
+      renderCreatorChoices();
+      document.getElementById("svgDoughBody").setAttribute("fill", selectedDough.color);
+      document.getElementById("svgDoughBody").setAttribute("stroke", selectedDough.stroke);
+      document.getElementById("svgCrimping").setAttribute("stroke", selectedDough.stroke);
+
+      const totalKcal = selectedDough.kcal + selectedFilling.kcal + selectedTopping.kcal;
+      document.getElementById("creatorTitle").textContent = `${selectedDough.label.split(" ")[0]} pieróg: ${selectedFilling.label.toLowerCase()}`;
+      document.getElementById("creatorKcal").textContent = `~${totalKcal} kcal / szt.`;
+      document.getElementById("creatorMethod").textContent = selectedDough.method;
+      document.getElementById("creatorNote").innerHTML = `
+        <strong>Farsz:</strong> ${selectedFilling.note}<br/>
+        <strong>Podanie (${selectedTopping.label}):</strong> ${selectedTopping.tip}
+      `;
+    }
+
+    document.getElementById("randomCreatorBtn").addEventListener("click", () => {
+      selectedDough = doughs[Math.floor(Math.random() * doughs.length)];
+      selectedFilling = fillings[Math.floor(Math.random() * fillings.length)];
+      selectedTopping = toppings[Math.floor(Math.random() * toppings.length)];
+      updateCreatorPreview();
+    });
+
+    document.getElementById("copyRecipeBtn").addEventListener("click", async () => {
+      const text = `Mój przepis z Pierogopedii: Ciasto (${selectedDough.label}) + Farsz (${selectedFilling.label}) + Dodatek (${selectedTopping.label}).`;
+      try {
+        await navigator.clipboard.writeText(text);
+        const btn = document.getElementById("copyRecipeBtn");
+        const prev = btn.textContent;
+        btn.textContent = "✅ Skopiowano do schowka!";
+        setTimeout(() => (btn.textContent = prev), 1800);
+      } catch {
+        alert(text);
+      }
+    });
+
+    updateCreatorPreview();
+
+    // Calculator logic
+    const guestsRange = document.getElementById("guestsRange");
+    const appetiteRange = document.getElementById("appetiteRange");
+    const varietiesRange = document.getElementById("varietiesRange");
+
+    const appetiteMap = {
+      1: { label: "Lekki (5 szt. / os.)", perPerson: 5 },
+      2: { label: "Solidny (8 szt. / os.)", perPerson: 8 },
+      3: { label: "Uczta prawdziwego smakosza (12 szt. / os.)", perPerson: 12 }
+    };
+
+    function updateCalculator() {
+      const guests = Number(guestsRange.value);
+      const app = appetiteMap[Number(appetiteRange.value)];
+      const varieties = Number(varietiesRange.value);
+
+      const baseTotal = guests * app.perPerson;
+      const withBuffer = Math.ceil(baseTotal * 1.15);
+      const flourGrams = Math.round(withBuffer * 20);
+      const minutes = Math.round(withBuffer * 1.6);
+      const hrs = Math.floor(minutes / 60);
+      const mins = minutes % 60;
+      const timeStr = hrs > 0 ? `~${hrs} godz. ${mins} min` : `~${mins} min`;
+      const perVar = Math.max(1, Math.round(withBuffer / varieties));
+
+      document.getElementById("guestsVal").textContent = `${guests} ${guests === 1 ? "osoba" : (guests < 5 ? "osoby" : "osób")}`;
+      document.getElementById("appetiteVal").textContent = app.label;
+      document.getElementById("varietiesVal").textContent = `${varieties} ${varieties === 1 ? "rodzaj" : (varieties < 5 ? "rodzaje" : "rodzajów")}`;
+
+      document.getElementById("totalPierogiOut").textContent = `${baseTotal} sztuk`;
+      document.getElementById("withBufferOut").textContent = `${withBuffer} sztuk`;
+      document.getElementById("flourOut").textContent = `~${flourGrams} g`;
+      document.getElementById("timeOut").textContent = timeStr;
+      document.getElementById("perVarietyOut").textContent = `~${perVar} sztuk`;
+    }
+
+    guestsRange.addEventListener("input", updateCalculator);
+    appetiteRange.addEventListener("input", updateCalculator);
+    varietiesRange.addEventListener("input", updateCalculator);
+    updateCalculator();
+
+    // Quiz logic
+    const quizQuestions = [
+      {
+        q: "Skąd wzięła się nazwa «pierogi ruskie»?",
+        options: [
+          "Od historycznej Rusi Czerwonej",
+          "Od rosyjskiego miasta Kursk",
+          "Od sposobu zawijania ciasta w kształt rurki",
+          "Od imienia kucharza Ruska z XVIII wieku"
+        ],
+        correct: 0,
+        explain: "Nazwa wiąże się z Rusią Czerwoną i kresowymi tradycjami kulinarnymi, a nie z współczesną Rosją."
+      },
+      {
+        q: "Dlaczego ugotowane pierogi wypływają na powierzchnię wrzątku?",
+        options: [
+          "Bo mąka traci ciężar po kontakcie z solą",
+          "Bo para wodna i rozszerzające się gazy zmniejszają ich gęstość",
+          "Bo farsz zawsze zamienia się w pianę",
+          "To tylko przesąd — nie zawsze wypływają"
+        ],
+        correct: 1,
+        explain: "Ciepło zamienia wodę w parę i rozszerza powietrze oraz tłuszcz wewnątrz farszu, przez co pieróg staje się lżejszy od wypieranej wody."
+      },
+      {
+        q: "Jak nazywają się małe pierożki z Syberii podawane często z masłem, śmietaną lub octem?",
+        options: ["Empanadas", "Pielmieni", "Tortellini", "Baozi"],
+        correct: 1,
+        explain: "Pielmieni to drobne, soczyste pierożki z cienkiego ciasta, wywodzące się z tradycji ugrofińskich i syberyjskich."
+      },
+      {
+        q: "Co warto dodać do farszu z jagód lub truskawek, aby sok nie rozrywał ciasta?",
+        options: [
+          "Szczyptę skrobi lub bułki tartej",
+          "Proszek do pieczenia",
+          "Sodę oczyszczoną",
+          "Ocet jabłkowy"
+        ],
+        correct: 0,
+        explain: "Odrobina skrobi ziemniaczanej lub bułki tartej wiąże nadmiar soku podczas gotowania."
+      },
+      {
+        q: "Jaki jest główny cel zagniatania falbanki na brzegu pieroga?",
+        options: [
+          "Tylko dekoracja talerza",
+          "Szczelne zamknięcie farszu i uniknięcie grubego, surowego rantu",
+          "Szybsze stygnięcie po ugotowaniu",
+          "Zmiana smaku mąki"
+        ],
+        correct: 1,
+        explain: "Dokładne sklejenie i pofałdowanie brzegu chroni farsz przed wyciekaniem i pozwala ciastu równomiernie się ugotować."
+      },
+      {
+        q: "Który z tych przysmaków pochodzi z Japonii i bywa smażony na chrupiący spód?",
+        options: ["Gyoza", "Bryndzové halušky", "Knödel", "Pierogi leniwe"],
+        correct: 0,
+        explain: "Gyoza to japońskie pierożki (wywodzące się z chińskich jiaozi), często przygotowywane metodą smażenia z dolewaniem wody pod pokrywkę."
+      },
+      {
+        q: "Ile czasu warto dać wyrobionemu ciastu pierogowemu na «odpoczynek»?",
+        options: [
+          "Nie wolno go odkładać, bo stwardnieje",
+          "Około 20–30 minut pod przykryciem",
+          "Minimum 12 godzin w lodówce",
+          "Tylko 10 sekund"
+        ],
+        correct: 1,
+        explain: "Krótki odpoczynek pozwala rozluźnić sieć glutenową, dzięki czemu ciasto znacznie łatwiej i cieniej się wałkuje."
+      },
+      {
+        q: "Jak najlepiej mrozić surowe pierogi, aby się nie posklejały?",
+        options: [
+          "Wrzucić od razu wszystkie do jednego worka",
+          "Najpierw osobno na oprószonej mąką tacy, a potem przełożyć do woreczka",
+          "Zamrozić w garnku z wodą",
+          "Posmarować je miodem przed mrożeniem"
+        ],
+        correct: 1,
+        explain: "Wstępne zamrożenie pojedynczo na tacy sprawia, że pierogi zachowują kształt i nie łączą się w jedną bryłę."
+      }
+    ];
+
+    let qIndex = 0;
+    let score = 0;
+    let answered = false;
+
+    const quizQuestionEl = document.getElementById("quizQuestion");
+    const quizOptionsEl = document.getElementById("quizOptions");
+    const quizFeedbackEl = document.getElementById("quizFeedback");
+    const nextQuizBtn = document.getElementById("nextQuizBtn");
+    const quizCounterEl = document.getElementById("quizCounter");
+    const quizScoreLiveEl = document.getElementById("quizScoreLive");
+    const quizProgressEl = document.getElementById("quizProgress");
+
+    function renderQuizQuestion() {
+      answered = false;
+      const item = quizQuestions[qIndex];
+      quizCounterEl.textContent = `Pytanie ${qIndex + 1} z ${quizQuestions.length}`;
+      quizScoreLiveEl.textContent = `Punkty: ${score}`;
+      quizProgressEl.style.width = `${(qIndex / quizQuestions.length) * 100}%`;
+      quizQuestionEl.textContent = item.q;
+      quizFeedbackEl.style.display = "none";
+      nextQuizBtn.style.display = "none";
+
+      quizOptionsEl.innerHTML = item.options.map((opt, i) => `
+        <button type="button" class="quiz-opt" data-idx="${i}">${opt}</button>
+      `).join("");
+
+      quizOptionsEl.querySelectorAll(".quiz-opt").forEach(btn => {
+        btn.addEventListener("click", () => handleAnswer(Number(btn.dataset.idx), btn));
+      });
+    }
+
+    function handleAnswer(idx, clickedBtn) {
+      if (answered) return;
+      answered = true;
+      const item = quizQuestions[qIndex];
+      const allBtns = quizOptionsEl.querySelectorAll(".quiz-opt");
+      allBtns.forEach(b => (b.disabled = true));
+
+      if (idx === item.correct) {
+        score++;
+        clickedBtn.classList.add("correct");
+        quizFeedbackEl.innerHTML = `<strong>Brawo!</strong> ${item.explain}`;
+      } else {
+        clickedBtn.classList.add("wrong");
+        allBtns[item.correct].classList.add("correct");
+        quizFeedbackEl.innerHTML = `<strong>Nie tym razem!</strong> ${item.explain}`;
+      }
+
+      quizScoreLiveEl.textContent = `Punkty: ${score}`;
+      quizFeedbackEl.style.display = "block";
+      nextQuizBtn.textContent = qIndex === quizQuestions.length - 1 ? "Zobacz wynik →" : "Następne pytanie →";
+      nextQuizBtn.style.display = "inline-flex";
+    }
+
+    nextQuizBtn.addEventListener("click", () => {
+      qIndex++;
+      if (qIndex < quizQuestions.length) {
+        renderQuizQuestion();
+      } else {
+        showQuizSummary();
+      }
+    });
+
+    function showQuizSummary() {
+      quizProgressEl.style.width = "100%";
+      document.getElementById("quizActiveView").style.display = "none";
+      const summaryView = document.getElementById("quizSummaryView");
+      summaryView.style.display = "block";
+
+      let rank = "Młody adept lepienia";
+      if (score >= 7) rank = "Wielki Mistrz Pierogopedii";
+      else if (score >= 5) rank = "Koneser Farszu i Falbanki";
+      else if (score >= 3) rank = "Amator Ciepłych Pierogów";
+
+      document.getElementById("quizRankTitle").textContent = `${rank} (${score}/${quizQuestions.length})`;
+      document.getElementById("quizSummaryText").textContent =
+        score >= 7
+          ? "Świetny wynik! Znasz historię, fizykę gotowania i światowe odmiany niemal na wylot."
+          : "Bardzo solidna wiedza! Możesz zagrać jeszcze raz, aby wyśrubować wynik na komplet punktów.";
+    }
+
+    document.getElementById("restartQuizBtn").addEventListener("click", () => {
+      qIndex = 0;
+      score = 0;
+      document.getElementById("quizSummaryView").style.display = "none";
+      document.getElementById("quizActiveView").style.display = "block";
+      renderQuizQuestion();
+    });
+
+    renderQuizQuestion();
+  </script>
 </body>
 </html>
